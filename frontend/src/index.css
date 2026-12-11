@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Every text colour here is at least 4.5:1 on every background it is used on. */
+:root {
+  color-scheme: light;
+  --ledger: 230 239 232;
+  --paper: 255 255 255;
+  --ink: 18 48 42;
+  --soft: 72 97 90;
+  --line: 191 207 197;
+  --stamp: 90 46 145;
+  --stamp-wash: 239 232 247;
+  --stamp-dark: 45 18 82;
+  --due: 143 75 0;
+  --over: 168 32 26;
+  --ok: 29 107 69;
+  --onfill: 255 255 255;
+}
+:root.dark {
+  color-scheme: dark;
+  --ledger: 16 33 28;
+  --paper: 24 46 39;
+  --ink: 227 239 232;
+  --soft: 169 192 181;
+  --line: 53 82 74;
+  --stamp: 195 164 240;
+  --stamp-wash: 43 36 64;
+  --stamp-dark: 234 222 255;
+  --due: 240 179 94;
+  --over: 255 156 145;
+  --ok: 127 214 164;
+  --onfill: 16 33 28;
+}
+
+@layer base {
+  body { @apply bg-ledger text-ink font-sans antialiased; font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { font-stretch: 112%; text-wrap: balance; }
+  h1 { @apply text-3xl font-bold leading-tight; }
+  h2 { @apply text-xl font-semibold leading-snug; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+  :focus-visible { outline: 3px solid rgb(var(--stamp)); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-md bg-stamp px-4 py-2 font-semibold text-onfill disabled:cursor-not-allowed disabled:opacity-50; }
+  /* A darker violet sweeps across from the top-left corner. */
+  .btn::before {
+    @apply absolute inset-0 -z-10 bg-stamp-dark;
+    content: '';
+    clip-path: polygon(0 0, 0 0, 0 0);
+    transition: clip-path 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .btn:focus-visible:not(:disabled)::before { clip-path: polygon(0 0, 230% 0, 0 230%); }
+  @media (hover: hover) { .btn:hover:not(:disabled)::before { clip-path: polygon(0 0, 230% 0, 0 230%); } }
+
+  /* Each letter carries a copy of itself just below; hovering the link slides both up by one line. */
+  .roll { display: inline-flex; overflow: hidden; vertical-align: bottom; white-space: pre; }
+  .roll-char { position: relative; transition: transform 350ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 18ms); }
+  .roll-char::after { content: attr(data-char); position: absolute; left: 0; top: 100%; }
+  a:focus-visible .roll-char { transform: translateY(-100%); }
+  @media (hover: hover) { a:hover .roll-char { transform: translateY(-100%); } }
+
+  .seal-turn { animation: seal-turn 1800ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .ruler-fill { transform-origin: left; animation: ruler-fill 1000ms cubic-bezier(.22, 1, .36, 1) 200ms backwards; }
+  .ruler-ping { animation: ruler-ping 1500ms ease-out 3; }
+  .reveal-word { display: inline-block; animation: reveal 600ms cubic-bezier(.2, 1.3, .4, 1) calc(var(--i) * 60ms) backwards; }
+  .rise, .rise-list > * { animation: rise 400ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .rise-list > :nth-child(2) { animation-delay: 60ms; }
+  .rise-list > :nth-child(3) { animation-delay: 120ms; }
+  .rise-list > :nth-child(4) { animation-delay: 180ms; }
+  .rise-list > :nth-child(n + 5) { animation-delay: 240ms; }
+  .btn-quiet { @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink/40 px-3 py-1.5 font-medium text-ink hover:bg-ink/5 disabled:cursor-not-allowed disabled:opacity-50; }
+  .field { @apply w-full rounded-md border border-soft bg-paper px-3 py-2 text-ink placeholder:text-soft; }
+  .sheet { @apply bg-paper border border-line; }
+  .stamp {
+    @apply inline-block border-[3px] border-stamp rounded-lg px-4 py-2 text-stamp text-center;
+    transform: rotate(-4deg);
+    box-shadow: inset 0 0 0 2px rgb(var(--paper)), inset 0 0 0 3px rgb(var(--stamp));
+    animation: land 260ms cubic-bezier(.2, 1.2, .4, 1);
+  }
+}
+
+@keyframes land { from { transform: rotate(-12deg) scale(1.6); opacity: 0; } }
+@keyframes ruler-fill { from { transform: scaleX(0); } }
+@keyframes ruler-ping { to { transform: scale(2.8); opacity: 0; } }
+@keyframes seal-turn { from { transform: rotate(-120deg); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(0.6em); filter: blur(4px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } a .roll-char { transform: none !important; } }

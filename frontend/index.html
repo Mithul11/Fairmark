@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Know your banking and income-tax rights in India, with sources." />
+    <script>
+      // Set the theme before first paint. Keep in step with src/lib/theme.ts.
+      try {
+        var t = localStorage.getItem('fairmark.theme');
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <title>Fairmark</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><g transform='rotate(-5 24 24)'><rect x='3' y='3' width='42' height='42' rx='9' fill='%235A2E91'/><path fill='white' d='M14 11h22v5H19v2h5v2h-5v2h12v5H19v2h5v2h-5v2h5v2h-5v2h-5z'/></g></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
